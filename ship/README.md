@@ -11,10 +11,11 @@ Three jobs:
 - **Continue by default.** Once a session opens a PR, or pushes to one it is working on, the
   lifecycle is the next step. Stage boundaries (PR opened, CI green, threads at zero, merge
   gate posted) are not stopping points.
-- **Route.** When the repository keeps its own `ship-pr` or `ship` skill under `.agents` or
+- **Route.** When the repository keeps its own `ship` or `ship-pr` skill under `.agents` or
   `.claude`, this skill reads and follows it, so the repository's stages, helpers, and approval
-  rules apply. A user-level install also makes `/ship` resolve in a repository whose own skill
-  is named `ship-pr`.
+  rules apply. It checks `ship` first, because where both exist `ship` calls `ship-pr` as one
+  gate. A user-level install also makes `/ship` resolve in a repository whose own skill is
+  named `ship-pr`.
 - **Fall back.** With no repository skill, it runs a generic lifecycle from the shared skills:
   `precap`, `tdd`, `blast-radius`, `autoqa`, `unslop`, `review-loop`, and `verify-release`.
 

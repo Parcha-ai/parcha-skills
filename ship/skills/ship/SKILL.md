@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Carry a change through the whole pull-request lifecycle: build, prove, describe, review, merge gate, approval under the owner's existing standing authorization, landing, and release check. Use for /ship, 'ship it', 'ship this PR', or 'get this merged', and as the default next step whenever this session opens a pull request or pushes to one it is working on: keep going to the merge gate and approval without waiting for another prompt. Defers to the repository's own ship-pr or ship skill when one exists. Review-only, status, and planning requests stay read-only."
+description: "Carry a change through the whole pull-request lifecycle: build, prove, describe, review, merge gate, approval under the owner's existing standing authorization, landing, and release check. Use for /ship, 'ship it', 'ship this PR', or 'get this merged', and as the default next step whenever this session opens a pull request or pushes to one it is working on: keep going to the merge gate and approval without waiting for another prompt. Defers to the repository's own ship or ship-pr skill when one exists. Review-only, status, and planning requests stay read-only."
 ---
 
 # Ship
@@ -32,9 +32,19 @@ there.
 
 ## Route to the repository's lifecycle
 
-At entry and on resume, from the repository root (`git rev-parse --show-toplevel`), look in the
-repository's `.agents` folder, then its `.claude` folder, for `skills/ship-pr/SKILL.md` and then
-`skills/ship/SKILL.md`. Use the first one found:
+At entry and on resume, from the repository root (`git rev-parse --show-toplevel`), check these
+paths in order and use the first that exists:
+
+| Order | Folder | Path |
+|---|---|---|
+| 1 | `.agents` | `skills/ship/SKILL.md` |
+| 2 | `.claude` | `skills/ship/SKILL.md` |
+| 3 | `.agents` | `skills/ship-pr/SKILL.md` |
+| 4 | `.claude` | `skills/ship-pr/SKILL.md` |
+
+A repository's `ship` comes first because, where both exist, `ship` runs the whole lifecycle
+and calls `ship-pr` as one gate inside it. Skip a path whose real path is this skill's own
+file, as it is when the repository root is the home directory. Then:
 
 1. Read it and follow it for the whole lifecycle. Its stages, helpers, targets, PR comment
    formats, and approval rules win over this skill. If it hands off to a sibling skill, follow

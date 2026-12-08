@@ -39,7 +39,7 @@ class ShipPackageTest(unittest.TestCase):
         description = frontmatter(SKILL.read_text())
         self.assertIn("default next step whenever this session opens a pull request", description)
         self.assertIn("without waiting for another prompt", description)
-        self.assertIn("Defers to the repository's own ship-pr or ship skill", description)
+        self.assertIn("Defers to the repository's own ship or ship-pr skill", description)
         self.assertIn("Review-only, status, and planning requests stay read-only", description)
 
     def test_routes_to_the_repository_skill_before_the_generic_lifecycle(self):
@@ -48,8 +48,10 @@ class ShipPackageTest(unittest.TestCase):
         generic = text.index("## Generic lifecycle")
         self.assertLess(route, generic)
         section = text[route:generic]
-        self.assertLess(section.index("skills/ship-pr/SKILL.md"), section.index("skills/ship/SKILL.md"))
+        # A repo's `ship` orchestrates its `ship-pr` gate where both exist, so `ship` is checked first.
+        self.assertLess(section.index("skills/ship/SKILL.md"), section.index("skills/ship-pr/SKILL.md"))
         self.assertIn("Pass the user's arguments through unchanged", section)
+        self.assertIn("Skip a path whose real path is this skill's own file", " ".join(section.split()))
 
     def test_stage_boundaries_are_not_stopping_points(self):
         text = SKILL.read_text()

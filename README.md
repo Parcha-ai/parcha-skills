@@ -22,7 +22,7 @@ Our collection of portable Agent Skills for Claude Code, Codex, and pi.
 | [`blast-radius`](blast-radius/) | [cursor/plugins, `pstack/skills/blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius) | Lauren Tan | MIT |
 | [`tdd`](tdd/) | [cursor/plugins, `pstack/skills/tdd`](https://github.com/cursor/plugins/tree/main/pstack/skills/tdd), adapted from a bug-fix-only workflow into a general red-green reference | Lauren Tan | MIT |
 | [`unslop`](unslop/) | Cuts AI tells from anything a human will read. | Pure markdown; identical in all three harnesses. |
-| [`ship`](ship/) | Carries a PR through the merge gate, approval under existing standing authorization, landing, and release check, and keeps going once a PR opens. | Follows the repo's own `ship-pr` or `ship` skill when one exists; otherwise orchestrates the shared skills below. Install it at user level. |
+| [`ship`](ship/) | Carries a PR through the merge gate, approval under existing standing authorization, landing, and release check, and keeps going once a PR opens. | Follows the repo's own `ship` or `ship-pr` skill when one exists; otherwise orchestrates the shared skills below. Install it at user level. |
 
 The skill payloads are canonical `skills/<name>/SKILL.md` directories. Harness-specific
 manifests package those same files; there are no Claude/Codex/pi forks to drift apart.
