@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship"
+  short_description: "Carry a PR from open through merge gate, approval, and release"
+  default_prompt: "Use $ship to carry this change through review, the merge gate, approval, and the release check."

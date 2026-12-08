@@ -29,6 +29,7 @@ SKILLS = (
     "tdd",
     "unslop",
     "review-loop",
+    "ship",
 )
 
 

@@ -27,7 +27,8 @@
       "./verify-release/skills",
       "./tdd/skills",
       "./unslop/skills",
-      "./review-loop/skills"
+      "./review-loop/skills",
+      "./ship/skills"
     ]
   },
   "license": "MIT"
