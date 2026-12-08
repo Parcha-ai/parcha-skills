@@ -91,6 +91,12 @@
       "source": "./review-loop",
       "version": "0.1.0",
       "description": "Drive every reviewer thread on a GitHub PR (Greptile, Devin, humans) to zero unresolved in bounded iterations, with a fixed-format final report."
+    },
+    {
+      "name": "ship",
+      "source": "./ship",
+      "version": "0.1.0",
+      "description": "Carry a change through the pull-request lifecycle to the merge gate, approval under existing standing authorization, landing, and release check, deferring to a repository's own ship skill."
     }
   ]
 }

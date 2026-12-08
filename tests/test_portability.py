@@ -21,10 +21,11 @@ SKILLS = (
     "tdd",
     "unslop",
     "review-loop",
+    "ship",
 )
 # Packages whose install docs already point at the Parcha-ai/parcha-skills repository.
 PARCHA_SKILLS_SLUG = frozenset(
-    {"recall", "tether", "blast-radius", "verify-release", "tdd", "unslop", "review-loop"}
+    {"recall", "tether", "blast-radius", "verify-release", "tdd", "unslop", "review-loop", "ship"}
 )
 
 

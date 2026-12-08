@@ -22,6 +22,7 @@ Our collection of portable Agent Skills for Claude Code, Codex, and pi.
 | [`blast-radius`](blast-radius/) | [cursor/plugins, `pstack/skills/blast-radius`](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius) | Lauren Tan | MIT |
 | [`tdd`](tdd/) | [cursor/plugins, `pstack/skills/tdd`](https://github.com/cursor/plugins/tree/main/pstack/skills/tdd), adapted from a bug-fix-only workflow into a general red-green reference | Lauren Tan | MIT |
 | [`unslop`](unslop/) | Cuts AI tells from anything a human will read. | Pure markdown; identical in all three harnesses. |
+| [`ship`](ship/) | Carries a PR through the merge gate, approval under existing standing authorization, landing, and release check, and keeps going once a PR opens. | Follows the repo's own `ship-pr` or `ship` skill when one exists; otherwise orchestrates the shared skills below. Install it at user level. |
 
 The skill payloads are canonical `skills/<name>/SKILL.md` directories. Harness-specific
 manifests package those same files; there are no Claude/Codex/pi forks to drift apart.
@@ -29,7 +30,9 @@ manifests package those same files; there are no Claude/Codex/pi forks to drift 
 ## Skill roles in the PR lifecycle
 
 Each shared skill has one job in the lifecycle of a pull request. A repo-specific orchestrator
-calls the skill by name and never copies its body.
+calls the skill by name and never copies its body. [`ship`](ship/) is the user-level
+orchestrator: it routes to a repo's own orchestrator when one exists and runs these stages in
+order when none does.
 
 | Stage | Skill | Job, in one line |
 |---|---|---|
@@ -105,6 +108,7 @@ npx skills add Parcha-ai/parcha-skills --skill blast-radius
 npx skills add Parcha-ai/parcha-skills --skill review-loop
 npx skills add Parcha-ai/parcha-skills --skill verify-release
 npx skills add Parcha-ai/parcha-skills --skill unslop
+npx skills add Parcha-ai/parcha-skills --skill ship --global
 ```
 
 Add `--global` for a user-level install or `--agent claude-code`, `--agent codex`, or
@@ -134,6 +138,7 @@ claude plugin install blast-radius@unc-skills
 claude plugin install review-loop@unc-skills
 claude plugin install verify-release@unc-skills
 claude plugin install unslop@unc-skills
+claude plugin install ship@unc-skills
 ```
 
 Install only the skills you want. Start a new session after installation.
@@ -156,6 +161,7 @@ codex plugin add blast-radius@unc-skills
 codex plugin add review-loop@unc-skills
 codex plugin add verify-release@unc-skills
 codex plugin add unslop@unc-skills
+codex plugin add ship@unc-skills
 ```
 
 Codex uses the native `.agents/plugins/marketplace.json` and package
@@ -179,6 +185,6 @@ Run the local gate with:
 
 ```bash
 npm test
-for package in hands-free parable cascade recall recap tether desloppify autoqa precap tdd blast-radius review-loop verify-release unslop; do (cd "$package" && npm test); done
+for package in hands-free parable cascade recall recap tether desloppify autoqa precap tdd blast-radius review-loop verify-release unslop ship; do (cd "$package" && npm test); done
 python3 scripts/prove_portability.py --output /tmp/unc-skills-portability
 ```

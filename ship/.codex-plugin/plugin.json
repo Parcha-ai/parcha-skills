@@ -1,0 +1,35 @@
+{
+  "name": "ship",
+  "version": "0.1.0",
+  "description": "Carry a change through the pull-request lifecycle to the merge gate, approval under existing standing authorization, landing, and release check, deferring to a repository's own ship skill.",
+  "author": {
+    "name": "Parcha Labs",
+    "url": "https://github.com/Parcha-ai/parcha-skills"
+  },
+  "homepage": "https://github.com/Parcha-ai/parcha-skills/tree/main/ship",
+  "repository": "https://github.com/Parcha-ai/parcha-skills/tree/main/ship",
+  "license": "MIT",
+  "keywords": [
+    "ship",
+    "pull-request",
+    "merge",
+    "code-review",
+    "release"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ship",
+    "shortDescription": "Carry a PR from open through merge gate, approval, and release",
+    "longDescription": "Carry a change through the pull-request lifecycle to the merge gate, approval under existing standing authorization, landing, and release check, deferring to a repository's own ship skill.",
+    "developerName": "Parcha Labs",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Parcha-ai/parcha-skills/tree/main/ship",
+    "defaultPrompt": [
+      "Use $ship on the task at hand."
+    ]
+  }
+}
