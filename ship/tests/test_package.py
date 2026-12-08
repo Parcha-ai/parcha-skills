@@ -83,5 +83,21 @@ class ShipPackageTest(unittest.TestCase):
             self.assertIn(f"`{name}`", section)
 
 
+    def test_missing_prerequisites_are_named_and_never_skip_a_stage(self):
+        text = " ".join(SKILL.read_text().split())
+        self.assertIn("check which of the shared skills named below are installed", text)
+        self.assertIn("npx skills add Parcha-ai/parcha-skills --skill <name> --global", text)
+        self.assertIn("Never skip a stage because its skill is missing", text)
+
+    def test_readme_installs_every_prerequisite_of_the_generic_lifecycle(self):
+        readme = (ROOT / "README.md").read_text()
+        prerequisites = ("precap", "tdd", "blast-radius", "autoqa", "unslop", "review-loop", "verify-release")
+        loop = f"for skill in ship {' '.join(prerequisites)}; do"
+        self.assertEqual(readme.count(loop), 3)
+        section = SKILL.read_text()
+        section = section[section.index("## Generic lifecycle"):section.index("## Report")]
+        for name in prerequisites:
+            self.assertIn(f"`{name}`", section)
+
 if __name__ == "__main__":
     unittest.main()

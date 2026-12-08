@@ -26,9 +26,19 @@ and hands the owner the PR URL and gated head.
 
 ## Install
 
-Install it at user level so sessions in every checkout can load it.
+Install it at user level so sessions in every checkout can load it. Install the shared skills
+its generic lifecycle calls at the same level. A repository with its own `ship` or `ship-pr`
+skill needs only `ship`, but the generic lifecycle needs the rest.
 
-skills.sh:
+skills.sh, `ship` and its prerequisites:
+
+```bash
+for skill in ship precap tdd blast-radius autoqa unslop review-loop verify-release; do
+  npx skills add Parcha-ai/parcha-skills --skill "$skill" --global
+done
+```
+
+`ship` alone:
 
 ```bash
 npx skills add Parcha-ai/parcha-skills --skill ship --global
@@ -38,15 +48,22 @@ Claude Code:
 
 ```bash
 claude plugin marketplace add Parcha-ai/parcha-skills
-claude plugin install ship@unc-skills
+for skill in ship precap tdd blast-radius autoqa unslop review-loop verify-release; do
+  claude plugin install "$skill@unc-skills"
+done
 ```
 
 Codex:
 
 ```bash
 codex plugin marketplace add Parcha-ai/parcha-skills
-codex plugin add ship@unc-skills
+for skill in ship precap tdd blast-radius autoqa unslop review-loop verify-release; do
+  codex plugin add "$skill@unc-skills"
+done
 ```
+
+When a prerequisite is missing, `ship` names its install command in the report and does that
+stage with the repository's own tools instead of skipping it.
 
 In pi, invoke it with `/skill:ship`.
 

@@ -81,6 +81,12 @@ Read the repository's `AGENTS.md`, `CLAUDE.md`, and `CONTRIBUTING.md` first; the
 these steps. Authenticate as the machine's instructions require. Call shared skills by name
 and never copy their bodies.
 
+Before step 1, check which of the shared skills named below are installed. For each one that
+is missing, put its install command in the report
+(`npx skills add Parcha-ai/parcha-skills --skill <name> --global`). Then do that stage with the
+repository's own tools to the same bar, for example zero unresolved review threads. Never skip
+a stage because its skill is missing.
+
 1. **Build.** Branch new work from a freshly fetched default branch; never commit to the
    default branch. Use `precap` for a long task and `tdd` where the repository has tests.
 2. **Prove.** Run focused local checks. Use `blast-radius` when the diff changes a shared
