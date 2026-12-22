@@ -90,6 +90,38 @@ authenticated `gh` identity (`gh api graphql -f query='{viewer{login}}' --jq .da
 over a PR edits the report another agent posted. It defaults to this identity alone.
 `HEAD_SHA` is the commit the report describes.
 
+First publish the full report in the pull request's Artifacts tab. `autoqa-report.md` is a file on
+this machine, so a reader cannot open the witness paths in it: under the table, add the lines of each
+witness that show its result. Before publishing, remove credentials, emails, account IDs and customer
+data. On a public repository the artifact is public.
+
+```bash
+ROSTER="${ROSTER:-[\"$BOT_LOGIN\"]}"
+ARTIFACTS="repos/$REPO/pulls/$PR/artifacts"
+jq -n --rawfile body autoqa-report.md --arg sha "$HEAD_SHA" '{body: $body, commit_oid: $sha}' > artifact.json
+
+NUMBER="$(gh api --paginate "$ARTIFACTS?commit_oid=all&per_page=100" \
+  --jq ".[] | select(.name == \"AutoQA\" and (.creator.login | IN($ROSTER[]))) | .number" | head -n1)"
+
+if [ -n "$NUMBER" ]; then
+  gh api --method PATCH "$ARTIFACTS/$NUMBER" --input artifact.json --jq .number
+else
+  jq '. + {type: "generic"}' artifact.json | gh api --method PUT "$ARTIFACTS/AutoQA" --input - --jq .number
+fi
+```
+
+It prints the number in the artifact's URL, `https://github.com/$REPO/pull/$PR/artifacts/<number>`.
+
+- `commit_oid` ties the report to the commit it tested: GitHub's default list hides it after a push.
+- Update another identity's artifact by number. A name belongs to the account that created it, so
+  publishing by name would add a second report.
+- Keep it under 8 MB. GitHub can save a larger one and then fail to show it.
+
+Then write `autoqa-comment.md`: the marker, the `Head:` line, the bottom line, every row that is not
+PASS, `Earlier heads`, and the artifact's link. When the artifact was refused, use the full report as
+`autoqa-comment.md` instead. A reader must turn on pull request artifacts in GitHub's Feature Preview
+settings, so nothing needed for the decision may be only in the artifact.
+
 ```bash
 ROSTER="${ROSTER:-[\"$BOT_LOGIN\"]}"
 MARKER="<!-- agent-sticky:autoqa-report -->"
@@ -103,9 +135,9 @@ COMMENT_ID="$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" \
 
 if [ -n "$COMMENT_ID" ]; then
   gh api --method PATCH "repos/$REPO/issues/comments/$COMMENT_ID" \
-    -F body=@autoqa-report.md --jq .html_url
+    -F body=@autoqa-comment.md --jq .html_url
 else
-  gh pr comment "$PR" -R "$REPO" --body-file autoqa-report.md
+  gh pr comment "$PR" -R "$REPO" --body-file autoqa-comment.md
 fi
 ```
 

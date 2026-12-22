@@ -207,8 +207,10 @@ the images are published.
 When a caller publishes the report to a pull request, the PR keeps one report comment. Find
 the comment that starts with `<!-- agent-sticky:autoqa-report -->` and edit it for the new
 head, moving the previous verdict into `Earlier heads`; create it only when none exists. Never
-post a second report. The upsert recipe is at the end of
-[references/report-template.md](references/report-template.md).
+post a second report. The full report goes to the pull request's `AutoQA` artifact, and the comment
+keeps the verdict, the rows that did not pass, and the link. When GitHub refuses the artifact, the
+comment carries the full report. A repository with its own publisher uses that instead. The recipe
+is at the end of [references/report-template.md](references/report-template.md).
 
 Done when: the report file exists next to the evidence dir, every table row's witness path
 resolves, and the bottom line states ship / don't-ship / ship-with-caveats / blocked.
