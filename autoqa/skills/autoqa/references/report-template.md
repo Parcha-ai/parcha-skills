@@ -90,15 +90,16 @@ authenticated `gh` identity (`gh api graphql -f query='{viewer{login}}' --jq .da
 over a PR edits the report another agent posted. It defaults to this identity alone.
 `HEAD_SHA` is the commit the report describes.
 
-The full report goes in the pull request's Artifacts tab and a short comment links it. Prepare two files
-and a folder:
+The full report goes in the pull request's Artifacts tab and a short comment links it. Prepare three
+files and a folder:
 
 - `autoqa-report.md`: the full report. It is a file on this machine, so a reader cannot open the witness
   paths in it: under the table, add the lines of each text witness that show its result.
 - `autoqa-comment.md`: the marker, the `Head:` line, the bottom line, every row that is not PASS,
-  `Earlier heads`, and a link to `ARTIFACT_URL`, which the recipe fills in. A reader must turn on pull
-  request artifacts in GitHub's Feature Preview settings, so nothing needed for the decision may be only
-  in the artifact.
+  and a link to `ARTIFACT_URL`, which the recipe fills in. A reader must turn on pull request artifacts
+  in GitHub's Feature Preview settings, so nothing needed for the decision may be only in the artifact.
+- `autoqa-history.md`: the `Earlier heads` block, with the current comment's verdict added to it. Leave the
+  file out on the first run. The recipe adds it to the comment whether or not the artifact is published.
 - `SHOTS`: a folder with a copy of each PNG screenshot the report names. The recipe puts them inside the
   artifact.
 
@@ -146,7 +147,10 @@ PR_HEAD="$(gh pr view "$PR" -R "$REPO" --json headRefOid --jq .headRefOid)"
 if publish_artifact; then
   sed "s|ARTIFACT_URL|https://github.com/$REPO/pull/$PR/artifacts/$NUMBER|g" autoqa-comment.md > comment.md
 else
-  cp autoqa-report.md comment.md
+  cat autoqa-report.md > comment.md
+fi
+if [ -f autoqa-history.md ]; then
+  { echo; cat autoqa-history.md; } >> comment.md
 fi
 
 COMMENT_ID="$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" \
