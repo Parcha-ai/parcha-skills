@@ -93,7 +93,11 @@ a stage because its skill is missing.
    contract, and `autoqa` when the change reaches a running app. Back every claimed result
    with a witness: a command and its output, a report path, a comment URL, or a screenshot.
 3. **Describe.** Open the PR ready for review, never as a draft. The title and body describe
-   the diff as it is; apply `unslop`.
+   the diff as it is; apply `unslop`. Keep the body to why, what changed, and how it was tested.
+   Put a per-file walkthrough or a long report in a pull request artifact and link it:
+   `gh api --method PUT "repos/<repo>/pulls/<n>/artifacts/<name>" -f type=generic -F body=@<file>`.
+   Write a space in the name as `%20`. Remove secrets and personal data first; on a public repository the artifact is public. When
+   GitHub refuses it, fold the text into the body.
 4. **Review.** From the first push, watch the required checks in the background and fix each
    failure at its cause. When the PR conflicts with its base, merge the base into the branch
    (no rebase or force-push), rerun the focused checks, and push. Run `review-loop` until no
